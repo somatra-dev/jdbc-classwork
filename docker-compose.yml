@@ -1,0 +1,19 @@
+services:
+  jdbc:
+    image: postgres:17
+    container_name: jdbc
+    ports:
+      - "5223:5432"
+    environment:
+      - POSTGRES_USER=jdbc
+      - POSTGRES_PASSWORD=123
+    volumes:
+      - jdbc_db:/var/lib/postgresql/data
+    networks:
+      - debezuim-net
+volumes:
+  jdbc_db:
+networks:
+  debezuim-net:
+    external: true
+    name: debezuim-net
